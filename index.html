@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAST | CVPR 2026</title>
+  <meta name="description" content="VAST: Video Ability-Stratified Taxonomy for Data-Efficient Video Reasoning. CVPR 2026 camera-ready project page.">
+  <style>
+    :root {
+      --ink: #10212f;
+      --ink-soft: #39566e;
+      --paper: #f7f8f6;
+      --card: #ffffff;
+      --line: #dbe1e5;
+      --accent: #ef6c2f;
+      --accent-2: #0f7c85;
+      --shadow: 0 18px 46px rgba(16, 33, 47, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 999px;
+      filter: blur(44px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 380px;
+      height: 380px;
+      top: -120px;
+      right: -90px;
+      background: linear-gradient(150deg, #ffd498, #ef6c2f);
+    }
+
+    body::after {
+      width: 340px;
+      height: 340px;
+      bottom: -120px;
+      left: -100px;
+      background: linear-gradient(180deg, #b8edf0, #0f7c85);
+    }
+
+    .wrap {
+      width: min(1080px, 92vw);
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #ffffff 0%, #f2f6f8 100%);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 34px 34px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -64px -72px auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle at center, rgba(15, 124, 133, 0.22), transparent 66%);
+      transform: rotate(-12deg);
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(239, 108, 47, 0.12);
+      color: #93461d;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      line-height: 1.14;
+      letter-spacing: 0.01em;
+      font-size: clamp(1.85rem, 3.5vw, 3.05rem);
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      max-width: 860px;
+    }
+
+    .authors {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .affiliations,
+    .notes {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), #ff8c49);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(239, 108, 47, 0.32);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-placeholder {
+      background: #f4f6f8;
+      color: #8696a3;
+      border-color: #e2e7eb;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .section {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(16, 33, 47, 0.06);
+      padding: 26px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      letter-spacing: 0.01em;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(180deg, #fff, #f9fbfc);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+      line-height: 1.2;
+      color: var(--accent-2);
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    }
+
+    .stat span {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .twocol {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+    }
+
+    .block {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: linear-gradient(180deg, #ffffff, #f8fbfc);
+    }
+
+    .block h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .block p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .figure-box {
+      border: 1px dashed #cfd8de;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fcfdfe;
+    }
+
+    .figure-box object {
+      width: 100%;
+      height: 520px;
+      display: block;
+      border: none;
+    }
+
+    .figure-fallback {
+      margin: 0;
+      padding: 12px 14px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    th {
+      background: #f1f5f8;
+      font-weight: 700;
+    }
+
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+
+    pre {
+      margin: 0;
+      background: #0f1f2a;
+      color: #f4f8fb;
+      padding: 14px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: #5d7488;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+      }
+
+      .twocol {
+        grid-template-columns: 1fr;
+      }
+
+      .figure-box object {
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding-top: 18px;
+      }
+
+      .hero,
+      .section {
+        border-radius: 16px;
+        padding: 18px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .figure-box object {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero reveal">
+      <span class="chip">CVPR 2026</span>
+      <h1>VAST: Video Ability-Stratified Taxonomy for Data-Efficient Video Reasoning</h1>
+      <p class="subtitle">
+        We reorganize video understanding into an ability-centered cognitive taxonomy and train VideoVAST with
+        consistency-aware reinforcement learning for stronger reasoning at significantly lower training cost.
+      </p>
+      <p class="authors">
+        Zhongan Wang<sup>1*</sup>, Xiaoyu Wen<sup>2,3*</sup>, Lingxiao Du<sup>4</sup>, Kun Li<sup>5</sup>, Zhiliang Wu<sup>1</sup>,
+        Xingcheng Xu<sup>2</sup>, Qiaosheng Zhang<sup>2&dagger;</sup>, Chaochao Lu<sup>2</sup>, Hehe Fan<sup>1&dagger;</sup>
+      </p>
+      <p class="affiliations">
+        <sup>1</sup>Zhejiang University &middot; <sup>2</sup>Shanghai AI Laboratory &middot; <sup>3</sup>Shanghai Jiao Tong University
+        &middot; <sup>4</sup>Fudan University &middot; <sup>5</sup>United Arab Emirates University
+      </p>
+      <p class="notes">* Equal contribution &nbsp; | &nbsp; &dagger; Corresponding authors</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="main.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>
+        <a class="btn btn-secondary btn-placeholder" href="#">Code (coming soon)</a>
+        <a class="btn btn-secondary btn-placeholder" href="#">VAST-15K (coming soon)</a>
+        <a class="btn btn-secondary btn-placeholder" href="#">VAST-Bench (coming soon)</a>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Key Results</h2>
+      <div class="stats">
+        <div class="stat">
+          <strong>66.3%</strong>
+          <span>Accuracy on MVBench</span>
+        </div>
+        <div class="stat">
+          <strong>57.4%</strong>
+          <span>Accuracy on VAST-Bench</span>
+        </div>
+        <div class="stat">
+          <strong>-72%</strong>
+          <span>GPU Hours (vs. Video-R1)</span>
+        </div>
+        <div class="stat">
+          <strong>-96%</strong>
+          <span>Training Samples (same setup)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Abstract</h2>
+      <p>
+        Reinforcement learning (RL) enhances reasoning capabilities in multimodal large language models (MLLMs) for
+        video understanding. Existing methods typically organize datasets by task type instead of reasoning ability,
+        which creates a many-to-many mismatch between what models learn and what should transfer across tasks. We
+        introduce VAST, an ability-stratified framework with a three-layer cognitive taxonomy (Perception, Reasoning,
+        and Cognition), together with VAST-15K for training and VAST-Bench for evaluation. We further propose
+        VideoVAST, an RL method with consistency rewards for reasoning-answer alignment and no architectural
+        modifications. VideoVAST achieves 66.3% on MVBench and 57.4% on VAST-Bench while using substantially fewer GPU
+        hours and training samples than prior methods.
+      </p>
+    </section>
+
+    <section class="section reveal">
+      <h2>Method Overview</h2>
+      <div class="twocol">
+        <article class="block">
+          <h3>Data Side: VAST Taxonomy + VAST-15K</h3>
+          <p>
+            Video tasks are remapped from surface-level task labels to reusable reasoning abilities, allowing targeted
+            ability coverage and reducing redundant training diversity requirements.
+          </p>
+        </article>
+        <article class="block">
+          <h3>Method Side: VideoVAST</h3>
+          <p>
+            A consistency-driven RL objective aligns chain-of-thought and final answers without introducing specialized
+            temporal modules or complex multi-objective optimization frameworks.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Teaser / Pipeline Figure</h2>
+      <div class="figure-box">
+        <object data="figure/intro.pdf" type="application/pdf">
+          <p class="figure-fallback">
+            Your browser cannot render embedded PDF. Open the figure here:
+            <a href="figure/intro.pdf" target="_blank" rel="noopener noreferrer">figure/intro.pdf</a>
+          </p>
+        </object>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Comparison Snapshot</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>MVBench</th>
+            <th>VAST-Bench</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Video-R1</td>
+            <td>62.7%</td>
+            <td>54.3%</td>
+          </tr>
+          <tr>
+            <td><strong>VideoVAST (ours)</strong></td>
+            <td><strong>66.3%</strong></td>
+            <td><strong>57.4%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section reveal">
+      <h2>Citation</h2>
+      <pre><code>@inproceedings{wang2026vast,
+  title     = {VAST: Video Ability-Stratified Taxonomy for Data-Efficient Video Reasoning},
+  author    = {Wang, Zhongan and Wen, Xiaoyu and Du, Lingxiao and Li, Kun and Wu, Zhiliang and Xu, Xingcheng and Zhang, Qiaosheng and Lu, Chaochao and Fan, Hehe},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}</code></pre>
+    </section>
+
+    <footer>
+      This project page is for the camera-ready CVPR 2026 paper. Update the placeholder links once code and datasets
+      are released.
+    </footer>
+  </main>
+
+  <script>
+    const items = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    items.forEach((item, index) => {
+      item.style.transitionDelay = `${index * 90}ms`;
+      observer.observe(item);
+    });
+  </script>
+</body>
+</html>
